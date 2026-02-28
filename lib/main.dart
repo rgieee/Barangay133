@@ -23,7 +23,6 @@ class Barangay133App extends StatelessWidget {
   }
 }
 
-// --- GLOBAL STATE PARA SA LOGS ---
 List<Map<String, String>> activityLogs = [
   {"title": "System", "subtitle": "App started", "time": "Just now"},
 ];
@@ -37,7 +36,6 @@ void addLog(String action) {
   });
 }
 
-// --- 1. LOGIN PAGE ---
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
   @override
@@ -148,7 +146,6 @@ class _LoginPageState extends State<LoginPage> {
   }
 }
 
-// --- 2. MAIN NAVIGATION ---
 class MainNavigation extends StatefulWidget {
   final String username;
   const MainNavigation({super.key, required this.username});
@@ -323,7 +320,6 @@ class _MainNavigationState extends State<MainNavigation> {
   }
 }
 
-// --- 3. DASHBOARD ---
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
   @override
@@ -359,7 +355,6 @@ class DashboardPage extends StatelessWidget {
   }
 }
 
-// --- 4. ANNOUNCEMENTS (SEARCH & READ MORE) ---
 class AnnouncementPage extends StatefulWidget {
   const AnnouncementPage({super.key});
   @override
@@ -465,7 +460,6 @@ class _AnnouncementPageState extends State<AnnouncementPage> {
   }
 }
 
-// --- 5. GARBAGE ALERTS (WITH HISTORY) ---
 class GarbageAlertPage extends StatefulWidget {
   const GarbageAlertPage({super.key});
   @override
@@ -521,7 +515,6 @@ class _GarbageAlertPageState extends State<GarbageAlertPage> {
   }
 }
 
-// --- 6. ACTIVITY HISTORY ---
 class ActivityHistoryPage extends StatelessWidget {
   const ActivityHistoryPage({super.key});
   @override
@@ -537,7 +530,6 @@ class ActivityHistoryPage extends StatelessWidget {
   }
 }
 
-// --- 7. FEEDBACK (WITH DOUBLE CONFIRMATION LOGIC) ---
 class FeedbackPage extends StatefulWidget {
   const FeedbackPage({super.key});
   @override
@@ -557,7 +549,6 @@ class _FeedbackPageState extends State<FeedbackPage> {
       return;
     }
 
-    // UNANG CONFIRMATION: TANONG BAGO I-YES
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -572,8 +563,8 @@ class _FeedbackPageState extends State<FeedbackPage> {
           ),
           ElevatedButton(
             onPressed: () {
-              Navigator.pop(context); // Close Confirmation
-              _showSuccessMessage(); // Open Success Message
+              Navigator.pop(context);
+              _showSuccessMessage();
             },
             child: const Text("YES"),
           ),
@@ -583,7 +574,6 @@ class _FeedbackPageState extends State<FeedbackPage> {
   }
 
   void _showSuccessMessage() {
-    // IKALAWANG MESSAGE: SUCCESS FEEDBACK
     showDialog(
       context: context,
       barrierDismissible: false,
@@ -601,7 +591,7 @@ class _FeedbackPageState extends State<FeedbackPage> {
                 _subjController.clear();
                 _msgController.clear();
                 setState(() => _fileName = "None");
-                Navigator.pop(context); // Close Success Dialog
+                Navigator.pop(context);
               },
               child: const Text("OK"),
             ),
